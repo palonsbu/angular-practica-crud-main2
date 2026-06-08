@@ -1,0 +1,17 @@
+<nav class="navbar">
+  <div class="navbar-logo">Mi Concesionario</div>
+
+  <div class="navbar-links-left">
+    <a routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+      Inicio
+    </a>
+    <a routerLink="/cars" routerLinkActive="active"> Coches </a>
+  </div>
+
+  <div class="navbar-links-right">
+    <a [text]="loadName()"> </a>
+    <div class="navbar-links-right-logout">
+      <a (click)="logout()" routerLinkActive="active"> [Logout] </a>
+    </div>
+  </div>
+</nav>

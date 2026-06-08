@@ -1,0 +1,118 @@
+<div class="container">
+  <h1><strong>Estos son los coches que actualmente tenemos disponibles.</strong></h1>
+  <h2><strong>Poseemos una amplia variedad de modelos y para todos los públicos.</strong></h2>
+  <div class="filters">
+    <select (change)="onBrandChange($event)">
+      <option value="">Todas las marcas</option>
+
+      @for (brand of brands(); track brand.id) {
+        <option [value]="brand.id" [selected]="brand.id === selectedBrandId()">
+          {{ brand.name }}
+        </option>
+      }
+    </select>
+
+    <select (change)="onModelChange($event)" [disabled]="!models().length">
+      <option value="">Todos los modelos</option>
+
+      @for (model of models(); track model.id) {
+        <option [value]="model.id" [selected]="model.id === selectedModelId()">
+          {{ model.name }}
+        </option>
+      }
+    </select>
+
+    <select [value]="selectedSortBy()" (change)="onSortByChange($event)">
+      <option value="">Ordenar por</option>
+      <option value="brand">Marca</option>
+      <option value="model">Modelo</option>
+      <option value="total">Total</option>
+    </select>
+
+    <select [value]="selectedSortOrder()" (change)="onSortOrderChange($event)">
+      <option value="">Dirección</option>
+      <option value="asc">Ascendente</option>
+      <option value="desc">Descendente</option>
+    </select>
+      <button type="button" class="btn btn-reload" (click)="reloadFilters()">
+        Reestablecer filtros
+      </button>
+    <button type="button" class="btn btn-export" (click)="exportCarsToExcel()">
+      Exportar Excel
+    </button>
+  </div>
+  @if (!loading()) {
+    <div class="btn">
+      <button
+        type="button"
+        class="btn btn-new"
+        [hidden]="!userIsAdmin()"
+        [routerLink]="['/cars/new']"
+      >
+        Añadir nuevo coche
+      </button>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Car</th>
+          <th>Picture</th>
+          <th>Total</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (car of cars(); track car.id) {
+          <tr>
+            <td>
+              <strong>{{ car.brand.name }} {{ car.model.name }}</strong>
+            </td>
+            <td>
+              <img
+                class="car-image"
+                [src]="'/api' + car.imageUrl"
+                [alt]="car.brand.name + ' ' + car.model.name"
+              />
+            </td>
+            <td>
+              <strong>{{ car.total }}</strong>
+            </td>
+            <td>
+              <div class="actions">
+                <button type="button" class="btn btn-view" [routerLink]="['/cars', car.id]">
+                  Ver
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-delete"
+                  [hidden]="!userIsAdmin()"
+                  (click)="deleteCar(car.id)"
+                >
+                  Eliminar
+                </button>
+              </div>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+    @if (meta()) {
+      <div class="pagination">
+        <button type="button" [hidden]="!meta()?.hasPreviousPage" (click)="previousPage()">
+          [Anterior]
+        </button>
+
+        <span> [Página {{ meta()?.currentPage }} de {{ meta()?.totalPages }}] </span>
+
+        <button type="button" [hidden]="!meta()?.hasNextPage" (click)="nextPage()">
+          [Siguiente]
+        </button>
+      </div>
+    }
+  } @else {
+    <app-loading
+      title="Buscando coches disponibles..."
+      subtitle="Estamos cargando el catálogo para ti"
+    ></app-loading>
+  }
+</div>

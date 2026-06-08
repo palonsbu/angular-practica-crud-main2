@@ -1,0 +1,207 @@
+.detail-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(320px, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.car-detail-section,
+.document-section {
+  margin-top: 40px;
+}
+
+@media (max-width: 900px) {
+  .detail-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .document-section {
+    margin-top: 0;
+  }
+}
+.car-detail-section {
+  margin-top: 40px;
+  padding: 24px;
+
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+
+  background-color: #f9fafb;
+}
+h1 {
+    font-size: 50px;
+    padding: 15px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.9rem 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid #e2e8f0;
+  vertical-align: middle;
+}
+
+thead th {
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #64748b;
+}
+
+.car-image {
+  width: 100%;
+  max-width: 600px;
+  max-height: 320px;
+  height: auto;
+
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.btn {
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+
+  cursor: pointer;
+
+  font-size: 14px;
+  font-weight: 600;
+  
+  transition: 0.2s ease;
+}
+
+.btn-back {
+  background-color: #2563eb;
+  color: white;
+}
+
+.btn-back:hover {
+  background-color: #1d4ed8;
+}
+
+.btn-edit {
+  background-color: #36ce10;
+  color: white;
+}
+
+.btn-edit:hover {
+  background-color: #1da100;
+}
+
+.btn-delete {
+  background-color: #dc2626;
+  color: white;
+}
+
+.btn-delete:hover {
+  background-color: #b91c1c;
+}
+
+.document-section {
+  margin-top: 40px;
+  padding: 24px;
+
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+
+  background-color: #f9fafb;
+}
+
+.document-section h2 {
+  margin-bottom: 20px;
+
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.document-card {
+  margin-bottom: 24px;
+  padding: 16px;
+
+  border-radius: 10px;
+  background-color: white;
+
+  border: 1px solid #d1d5db;
+}
+
+.document-card p {
+  margin: 8px 0;
+}
+
+.document-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.document-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  font-weight: 600;
+}
+
+.document-form input,
+.document-form select,
+.document-form textarea {
+  padding: 10px 12px;
+
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+
+  font-size: 14px;
+
+  transition: 0.2s ease;
+}
+
+.document-form input:focus,
+.document-form select:focus,
+.document-form textarea:focus {
+  outline: none;
+
+  border-color: #2563eb;
+
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.document-form textarea {
+  resize: vertical;
+}
+
+.error-message {
+  color: #dc2626;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.success-message {
+  color: #16a34a;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.document-form .btn {
+  align-self: flex-start;
+}
+
+@media (max-width: 768px) {
+  .document-section {
+    padding: 16px;
+  }
+
+  .document-form {
+    gap: 12px;
+  }
+}
+

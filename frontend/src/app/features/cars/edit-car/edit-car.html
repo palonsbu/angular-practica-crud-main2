@@ -1,0 +1,143 @@
+@if (loading()) {
+  <app-loading title="Cargando..." subtitle="En breve podrás ver el formulario de edición de coche">
+  </app-loading>
+} @else {
+  <h1>
+    <strong>{{ car()?.brand?.name }} {{ car()?.model?.name }}</strong>
+  </h1>
+
+  <div class="car-detail">
+    <table>
+      <tr>
+        <td>
+          <div class="car-detail-info">
+            <form class="car-detail-form" [formGroup]="form">
+              <table>
+                <tr>
+                  <td>Disponible</td>
+                  <td>
+                    <label>
+                      <input type="checkbox" formControlName="availability" />
+                      Sí
+                    </label>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>Precio</td>
+                  <td>
+                    <input type="number" formControlName="price" />
+                    @if (form.get('price')?.invalid && form.get('price')?.touched) {
+                      <p class="error-message">
+                        @if (form.get('price')?.errors?.['required']) {
+                          El precio es obligatorio.
+                        }
+
+                        @if (form.get('price')?.errors?.['min']) {
+                          El precio debe ser mayor que 0.
+                        }
+                      </p>
+                    }
+                    <input type="text" formControlName="currency" class="currency-input" />
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>Matrícula</td>
+                  <td>
+                    <input type="text" formControlName="licensePlate" />
+                    @if (form.get('licensePlate')?.invalid && form.get('licensePlate')?.touched) {
+                      <p class="error-message">
+                        @if (form.get('licensePlate')?.errors?.['required']) {
+                          La matrícula es obligatoria.
+                        }
+
+                        @if (form.get('licensePlate')?.errors?.['pattern']) {
+                          Formato válido: 1234 BBB
+                        }
+                      </p>
+                    }
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>Año de fabricación</td>
+                  <td>
+                    <input type="number" formControlName="manufactureYear" />
+                    @if (
+                      form.get('manufactureYear')?.invalid && form.get('manufactureYear')?.touched
+                    ) {
+                      <p class="error-message">
+                        @if (form.get('manufactureYear')?.errors?.['required']) {
+                          El año de fabricación es obligatorio.
+                        }
+
+                        @if (form.get('manufactureYear')?.errors?.['min']) {
+                          El año debe ser igual o superior a 1900.
+                        }
+
+                        @if (form.get('manufactureYear')?.errors?.['max']) {
+                          El año no puede ser superior a 2026.
+                        }
+                      </p>
+                    }
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>Kilometraje (km)</td>
+                  <td>
+                    <input type="number" formControlName="mileage" />
+                    @if (form.get('mileage')?.invalid && form.get('mileage')?.touched) {
+                      <p class="error-message">
+                        @if (form.get('mileage')?.errors?.['required']) {
+                          El kilometraje es obligatorio.
+                        }
+
+                        @if (form.get('mileage')?.errors?.['min']) {
+                          No puede ser negativo.
+                        }
+                      </p>
+                    }
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>Fecha de matriculación</td>
+                  <td>
+                    <input type="date" formControlName="registrationDate" />
+                    @if (form.errors?.['manufactureAfterRegistration']) {
+                      <p class="error-message">
+                        El año de fabricación no puede ser posterior a la fecha de matriculación.
+                      </p>
+                    }
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>Color</td>
+                  <td>
+                    <input type="text" formControlName="color" />
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>Descripción</td>
+                  <td>
+                    <textarea formControlName="description" rows="3"></textarea>
+                  </td>
+                </tr>
+              </table>
+            </form>
+          </div>
+        </td>
+      </tr>
+    </table>
+    <button type="button" class="btn btn-view" [routerLink]="['/cars/', car()?.id]">
+      Cancelar
+    </button>
+    <button type="button" class="btn btn-edit" [disabled]="form.invalid" (click)="updateCar()">
+      Guardar
+    </button>
+  </div>
+}

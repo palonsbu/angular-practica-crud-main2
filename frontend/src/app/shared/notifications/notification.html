@@ -1,0 +1,10 @@
+@if (notification()) {
+  <div
+    class="notification"
+    [class.success]="notification()?.type === 'success'"
+    [class.error]="notification()?.type === 'error'"
+    [class.info]="notification()?.type === 'info'"
+  >
+    {{ notification()?.message }}
+  </div>
+}

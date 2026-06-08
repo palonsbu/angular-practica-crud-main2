@@ -1,0 +1,71 @@
+<div class="login-page">
+  <div class="login-card">
+    <h1 class="login-title">Iniciar sesión</h1>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+      <!-- Email -->
+      <div
+        class="form-control"
+        [class.invalid]="email?.invalid && (email?.touched || email?.dirty)"
+      >
+        <label for="email">Email</label>
+        <input id="email" type="email" formControlName="email" placeholder="Tu correo electrónico" />
+
+        @if (email?.errors && (email?.touched || email?.dirty)) {
+          <div class="error-message">
+            @if (email?.errors?.['required']) {
+              <span>El email es obligatorio.</span>
+            }
+            @if (email?.errors?.['email']) {
+              <span>El formato de email no es válido.</span>
+            }
+          </div>
+        }
+      </div>
+
+      <!-- Password -->
+      <div
+        class="form-control"
+        [class.invalid]="password?.invalid && (password?.touched || password?.dirty)"
+      >
+        <label for="password">Contraseña</label>
+        <input
+          id="password"
+          type="password"
+          formControlName="password"
+          placeholder="Tu contraseña"
+        />
+
+        @if (password?.errors && (password?.touched || password?.dirty)) {
+          <div class="error-message">
+            @if (password?.errors?.['required']) {
+              <span>La contraseña es obligatoria.</span>
+            }
+            @if (password?.errors?.['minlength']) {
+              <span>
+                Debe tener al menos
+                {{ password?.errors?.['minlength']?.requiredLength }}
+                caracteres.
+              </span>
+            }
+          </div>
+        }
+      </div>
+
+      <!-- Error general de login -->
+      @if (error) {
+        <div class="alert alert-error">
+          {{ error }}
+        </div>
+      }
+
+      <button type="submit" [disabled]="loading() || form.invalid">
+        @if (!loading()) {
+          <span>Entrar</span>
+        } @else {
+          <span>Entrando...</span>
+        }
+      </button>
+    </form>
+  </div>
+</div>

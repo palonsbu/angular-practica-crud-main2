@@ -1,0 +1,182 @@
+@if(loading()){
+  <app-loading 
+  title="Cargando..."
+  subtitle="En breve podrás ver el coche">
+
+  </app-loading>
+}@else{
+<div class="detail-layout">
+  <section class="car-detail-section">
+    <h1>
+      <strong>{{ car()?.brand?.name }} {{ car()?.model?.name }}</strong>
+    </h1>
+
+    <div class="car-detail">
+      <table>
+        <tr>
+          <td>
+            <div class="car-detail-info">
+              <table>
+                <tr>
+                  <td>
+                    <img
+                      class="car-image"
+                      [src]="'http://localhost:3000' + carDetails?.imageUrl"
+                      [alt]="car()?.brand?.name + ' ' + car()?.model?.name"
+                    />
+                  </td>
+                </tr>
+                <tr>
+                  <td>Disponible</td>
+                  <td>
+                    <strong>{{ carDetails?.availability ? 'Sí' : 'No' }}</strong>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Precio</td>
+                  <td>
+                    <strong>{{ carDetails?.price }} {{ carDetails?.currency }}</strong>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Matrícula</td>
+                  <td>
+                    <strong>{{ carDetails?.licensePlate ?? 'Sin matrícula' }}</strong>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Año de fabricación</td>
+                  <td>
+                    <strong>{{ carDetails?.manufactureYear }}</strong>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Kilometraje</td>
+                  <td>
+                    <strong>{{ carDetails?.mileage }} km</strong>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Fecha de matriculación</td>
+                  <td>
+                    <strong>{{ carDetails?.registrationDate | date: 'dd/MM/yyyy' }}</strong>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Color</td>
+                  <td>
+                    <strong>{{ carDetails?.color }}</strong>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Descripción</td>
+                  <td>
+                    <strong>{{ carDetails?.description }}</strong>
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn btn-back" [routerLink]="['/cars']">Volver</button>
+
+      <button
+        type="button"
+        class="btn btn-edit"
+        [hidden]="!userIsAdmin()"
+        [routerLink]="['/cars', car()?.id, 'edit']"
+      >
+        Editar
+      </button>
+    </div>
+  </section>
+
+  <section class="document-section">
+    <h2>Documento del coche</h2>
+
+    @if (document()) {
+      <div class="document-card">
+        <p><strong>Archivo actual:</strong> {{ document()?.originalName }}</p>
+        <p><strong>Tipo MIME:</strong> {{ document()?.mimeType }}</p>
+        <p><strong>Tamaño:</strong> {{ document()?.size }} bytes</p>
+        <p><strong>Subido:</strong> {{ document()?.uploadedAt | date: 'dd/MM/yyyy HH:mm' }}</p>
+        <div class="actions">
+          <a
+            class="btn btn-view"
+            [href]="'/api' + document()?.downloadUrl"
+            target="_blank"
+          >
+            Descargar documento actual
+          </a>
+          @if (userIsAdmin()) {
+            <button type="button" class="btn btn-delete" (click)="deleteDocument()">
+              Eliminar documento
+            </button>
+          }
+        </div>
+      </div>
+    } @else {
+      <p>No hay documento adjunto.</p><br>
+    }
+
+    @if (userIsAdmin()) {
+      <form class="document-form" [formGroup]="documentForm">
+        <label>
+          Título
+          <input type="text" formControlName="title" />
+        </label>
+
+        <label>
+          Tipo de documento
+          <select formControlName="documentType">
+            <option value="">Ninguno</option>
+            <option value="invoice">Factura</option>
+            <option value="inspection">Inspección</option>
+            <option value="insurance">Seguro</option>
+            <option value="registration">Registro</option>
+            <option value="other">Otro</option>
+          </select>
+        </label>
+
+        <label>
+          Descripción
+          <textarea formControlName="description" rows="3"></textarea>
+        </label>
+
+        <label>
+          Nuevo archivo
+          <input type="file" accept=".pdf,image/png,image/jpeg" (change)="onFileSelected($event)" />
+        </label>
+
+        @if (selectedFile) {
+          <p>
+            <strong>Archivo seleccionado:</strong>
+            {{ selectedFile.name }}
+          </p>
+        }
+
+        @if (uploadError) {
+          <p class="error-message">{{ uploadError }}</p>
+        }
+
+        @if (uploadSuccess) {
+          <p class="success-message">{{ uploadSuccess }}</p>
+        }
+
+        <button
+          type="button"
+          class="btn btn-edit"
+          [disabled]="documentForm.invalid || !selectedFile"
+          (click)="uploadDocument()"
+        >
+          Subir documento
+        </button>
+      </form>
+    }
+  </section>
+</div>
+}

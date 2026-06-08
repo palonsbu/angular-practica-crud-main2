@@ -1,0 +1,25 @@
+.notification {
+  position: fixed;
+  top: 4rem;
+  left: 1rem;
+  z-index: 9999;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 10px 20px rgba(15, 23, 42, 0.3);
+  font-size: 0.9rem;
+  color: #f9fafb;
+  min-width: 220px;
+  max-width: 360px;
+}
+
+.notification.success {
+  background-color: #16a34a;
+}
+
+.notification.error {
+  background-color: #dc2626;
+}
+
+.notification.info {
+  background-color: #2563eb;
+}
