@@ -3,7 +3,7 @@
   <h2><strong>Poseemos una amplia variedad de modelos y para todos los públicos.</strong></h2>
   <div class="filters">
     <select (change)="onBrandChange($event)">
-      <option value="">Todas las marcas</option>
+      <option value="noFilter">Todas las marcas</option>
 
       @for (brand of brands(); track brand.id) {
         <option [value]="brand.id" [selected]="brand.id === selectedBrandId()">
@@ -13,7 +13,7 @@
     </select>
 
     <select (change)="onModelChange($event)" [disabled]="!models().length">
-      <option value="">Todos los modelos</option>
+      <option value="noFilter">Todos los modelos</option>
 
       @for (model of models(); track model.id) {
         <option [value]="model.id" [selected]="model.id === selectedModelId()">

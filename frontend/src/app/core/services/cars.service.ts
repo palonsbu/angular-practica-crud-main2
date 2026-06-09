@@ -38,7 +38,6 @@ export class CarsService {
     if (params.sortOrder) {
       queryParams.set('sortOrder', params.sortOrder);
     }
-    console.log(`${baseUrl}cars?${queryParams.toString()}`);
     return this.http.get<PaginatedResponse>(`${baseUrl}cars?${queryParams.toString()}`);
   }
 

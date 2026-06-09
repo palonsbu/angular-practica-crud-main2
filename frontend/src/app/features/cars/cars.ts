@@ -173,9 +173,10 @@ export class CarsComponent implements OnInit {
   }
 
   onBrandChange(event: Event): void {
-    const brandId = (event.target as HTMLSelectElement).value; //value de la opción seleccionada del select
-
-
+    let brandId: string | null = (event.target as HTMLSelectElement).value; //value de la opción seleccionada del select
+    if (brandId === 'noFilter') {
+      brandId = null;
+    }
     this.router.navigate(['/cars'], {
       queryParams: {
         brandId: brandId || null,
@@ -187,8 +188,10 @@ export class CarsComponent implements OnInit {
   }
 
   onModelChange(event: Event): void {
-    const modelId = (event.target as HTMLSelectElement).value;
-
+    let modelId: string | null = (event.target as HTMLSelectElement).value;
+    if (modelId === 'noFilter') {
+      modelId = null;
+    }
     this.router.navigate(['/cars'], {
       queryParams: {
         modelId: modelId || null,
