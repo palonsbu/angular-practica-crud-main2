@@ -38,7 +38,13 @@
                         }
                       </p>
                     }
-                    <input type="text" formControlName="currency" class="currency-input" />
+                    <select formControlName="currency">
+                      @for (currency of allowedCurrencies; track currency) {
+                        <option [value]="currency">
+                          {{ currency }}
+                        </option>
+                      }
+                    </select>
                   </td>
                 </tr>
 
