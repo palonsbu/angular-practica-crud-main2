@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink, Router } from '@angular/router';
-import { CarDetail, CarDetails } from '../../../core/models/cars.models';
+import { CarCreationPayload, CarDetail, CarDetails } from '../../../core/models/cars.models';
 import { CarsService } from '../../../core/services/cars.service';
 import { AbstractControl, FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { NotificationService } from '../../../core/services/notification.service';
@@ -155,7 +155,7 @@ export class CarEditComponent {
 
     const formValue = this.form.value;
 
-    const payload = {
+    const payload: CarCreationPayload = {
       brandId: formValue.brandId,
       modelId: formValue.modelId,
       carDetails: [

@@ -10,7 +10,7 @@ import { Brand, Model } from '../../../core/models/brand.models';
 import { CarsService } from '../../../core/services/cars.service';
 import { BrandService } from '../../../core/services/brands.service';
 import { Router, RouterLink } from '@angular/router';
-import { CarDetail } from '../../../core/models/cars.models';
+import { CarCreationPayload, CarDetail } from '../../../core/models/cars.models';
 import { NotificationService } from '../../../core/services/notification.service';
 
 @Component({
@@ -157,7 +157,7 @@ export class CarCreateComponent {
 
     const formValue = this.form.value;
 
-    const payload = {
+    const payload: CarCreationPayload = {
       brandId: formValue.brandId,
       modelId: formValue.modelId,
       carDetails: [

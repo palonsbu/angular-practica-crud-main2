@@ -16,6 +16,12 @@ export interface CarDetail{
     total?: number
 }
 
+export interface CarCreationPayload{
+    brandId: string,
+    modelId: string,
+    carDetails?: CarDetails [],
+}
+
 export interface CarDetails{
     availability: boolean,
     currency: string,
@@ -23,7 +29,7 @@ export interface CarDetails{
     manufactureYear: number,
     mileage: number,
     price: number,
-    registrationDate: Date,
+    registrationDate: string,
     color?: string,
     description?: string,
     imageUrl?: string

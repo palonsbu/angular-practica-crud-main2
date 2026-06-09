@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { CarDetail, CarDocument } from '../models/cars.models';
+import { CarCreationPayload, CarDetail, CarDocument } from '../models/cars.models';
 import { baseUrl } from '../constants/api.constants';
 import { PaginatedResponse } from '../models/pagination.models';
 @Injectable({
@@ -48,10 +48,10 @@ export class CarsService {
     return this.http.delete<CarDetail>(baseUrl + 'cars/' + id);
   }
 
-  createCar(payload: any): Observable<CarDetail> {
+  createCar(payload: CarCreationPayload): Observable<CarDetail> {
     return this.http.post<CarDetail>(baseUrl + 'cars/', payload);
   }
-  updateCarByID(id: string, payload: any): Observable<CarDetail> {
+  updateCarByID(id: string, payload: CarCreationPayload): Observable<CarDetail> {
     return this.http.put<CarDetail>(baseUrl + 'cars/' + id, payload);
   }
 
