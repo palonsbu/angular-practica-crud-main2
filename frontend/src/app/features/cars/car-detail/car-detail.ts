@@ -34,8 +34,8 @@ export class CarDetailComponent implements OnInit {
 
   ngOnInit(): void {
     this.documentForm = this.fb.group({
-      title: ['', Validators.required],
-      documentType: [''],
+      title: [''],
+      documentType: ['', Validators.required],
       description: [''],
     });
     
@@ -132,7 +132,7 @@ export class CarDetailComponent implements OnInit {
     const formData = new FormData();
     formData.append('file', this.selectedFile);
     formData.append('title', formValue.title ?? '');
-    formData.append('documentType', formValue.documentType ?? '');
+    formData.append('documentType', formValue.documentType ?? 'other');
     formData.append('description', formValue.description ?? '');
 
     this.carsService.uploadCarDocument(this.carId, formData).subscribe({
