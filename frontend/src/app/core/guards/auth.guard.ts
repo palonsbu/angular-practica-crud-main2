@@ -7,7 +7,6 @@ export const authGuard: CanActivateFn = () => {
   const router = inject(Router);
 
   if (authService.isAuthenticated()) {
-    console.log("está autenticado");
     return true;
   }
   

@@ -55,7 +55,6 @@ export class AuthService {
 
   isAdmin(): boolean {
     const u = this.user();
-    //console.log('usuario', u);
     return !!u && u.role === 'ADMIN';
   }
 

@@ -10,6 +10,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
   selector: 'app-car-detail',
+  standalone: true,
   imports: [DatePipe, RouterLink, ReactiveFormsModule, LoadingComponent],
   templateUrl: './car-detail.html',
   styleUrl: './car-detail.css',

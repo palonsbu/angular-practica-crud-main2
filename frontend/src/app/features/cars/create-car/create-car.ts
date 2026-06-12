@@ -15,6 +15,7 @@ import { NotificationService } from '../../../core/services/notification.service
 
 @Component({
   selector: 'app-create-car',
+  standalone: true,
   imports: [ReactiveFormsModule, RouterLink],
   templateUrl: './create-car.html',
   styleUrl: './create-car.css',
@@ -174,7 +175,6 @@ export class CarCreateComponent {
         },
       ],
     };
-    console.log(payload);
     this.carsService.createCar(payload).subscribe({
       next: (createdCar: CarDetail) => {
         this.notificationService.info('Coche creado correctamente');

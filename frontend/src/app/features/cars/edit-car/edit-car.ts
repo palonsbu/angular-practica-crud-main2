@@ -8,6 +8,7 @@ import { LoadingComponent } from '../../../shared/loading/loading';
 
 @Component({
   selector: 'app-edit-car',
+  standalone: true,
   imports: [RouterLink, ReactiveFormsModule, LoadingComponent],
   templateUrl: './edit-car.html',
   styleUrl: './edit-car.css',
@@ -173,7 +174,6 @@ export class CarEditComponent {
       ],
     };
 
-    console.log('payload', payload);
 
     this.carsService.updateCarByID(this.carID, payload).subscribe({
       next: () => {
